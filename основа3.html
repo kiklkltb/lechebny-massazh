@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лечебный Массаж | Высококвалифицированный специалист</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f9f7f0;
+            color: #3a4a3d;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(249, 247, 240, 0.85), rgba(249, 247, 240, 0.95)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><path fill="%23d8e2dc" d="M400,300c0,55.2-44.8,100-100,100s-100-44.8-100-100s44.8-100,100-100S400,244.8,400,300z"/></svg>') no-repeat center center;
+            background-size: cover;
+        }
+
+        .anatomy-bg {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><path fill="none" stroke="%23d8e2dc" stroke-width="2" d="M400,100c0,0-50,100-50,200s50,200,50,200s50-100,50-200S400,100,400,100z"/><circle cx="400" cy="300" r="20" fill="%23d8e2dc" opacity="0.3"/></svg>');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 80%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(58, 74, 61, 0.1);
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #9ab89a;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .star-rating {
+            color: #f59e0b;
+        }
+
+        .review-form input,
+        .review-form textarea,
+        .review-form select,
+        .review-form select option {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+            .review-form select option {
+                background-color: #4a7c59;
+                padding: 8px;
+            }
+
+            .review-form input::placeholder,
+            .review-form textarea::placeholder {
+                color: rgba(255, 255, 255, 0.6);
+            }
+
+            .star {
+                    transition: transform 0.2s, color 0.2s;
+
+        }
+
+                .star.filled {
+                        color: #f59e0b;
+
+            }
+
+
+        /* Анимация последовательного появления звезд */
+            .star-rating.hovered .star {
+                    animation: fillStar 0.2s forwards;
+
+        }
+
+            .star-rating.hovered .star:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+            .star-rating.hovered .star:nth-child(2) {
+            animation-delay: 0.05s;
+        }
+
+            .star-rating.hovered .star:nth-child(3) {
+            animation-delay: 0.1s;
+        }
+
+            .star-rating.hovered .star:nth-child(4) {
+            animation-delay: 0.15s;
+        }
+
+            .star-rating.hovered .star:nth-child(5) {
+            animation-delay: 0.2s;
+        }
+
+            @keyframes fillStar {
+                    from
+
+        {
+            transform: scale(1);
+            color: #ffd700;
+        }
+
+                to {
+            transform: scale(1.3);
+            color: #f59e0b;
+        }
+
+
+        }
+
+            .show-thank {
+                    opacity: 1;
+                    pointer-events: auto;
+
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="bg-white bg-opacity-90 shadow-sm fixed w-full z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-semibold text-green-800" data-lang="site-title">Лечебный Массаж</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-green-800 transition" data-lang="nav-home">Главная</a>
+                    <a href="#services" class="nav-link text-gray-700 hover:text-green-800 transition" data-lang="nav-services">Услуги</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-green-800 transition" data-lang="nav-about">Обо мне</a>
+                    <a href="#reviews" class="nav-link text-gray-700 hover:text-green-800 transition" data-lang="nav-reviews">Отзывы</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-green-800 transition" data-lang="nav-contact">Контакты</a>
+                    <a href="#contact" class="px-4 py-2 bg-green-700 text-white rounded-md hover:bg-green-800 transition" data-lang="book-now">Записаться</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="mobile-menu-button">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+                <div class="flex items-center ml-4">
+                    <button onclick="changeLanguage('ru')" class="px-2 py-1 text-sm rounded-md border border-green-700 text-green-700 hover:bg-green-50 transition">РУ</button>
+                    <button onclick="changeLanguage('ua')" class="px-2 py-1 text-sm rounded-md border border-green-700 text-green-700 hover:bg-green-50 transition ml-2">УКР</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu hidden md:hidden bg-white fixed w-full z-10 mt-16 shadow-lg">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-green-800" data-lang="nav-home">Главная</a>
+            <a href="#services" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-green-800" data-lang="nav-services">Услуги</a>
+            <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-green-800" data-lang="nav-about">Обо мне</a>
+            <a href="#reviews" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-green-800" data-lang="nav-reviews">Отзывы</a>
+            <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-green-800" data-lang="nav-contact">Контакты</a>
+            <a href="#contact" class="block px-3 py-2 text-center bg-green-700 text-white rounded-md mx-2" data-lang="book-now">Записаться</a>
+        </div>
+    </div>
+
+    <section id="home" class="hero-bg pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="md:flex md:items-center md:space-x-12">
+                <div class="md:w-1/2 mb-10 md:mb-0 pr-8">
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6 font-serif leading-tight" data-lang="hero-title">Высококвалифицированный лечебный массаж и реабилитация</h1>
+                    <p class="text-lg text-gray-600 mb-8" data-lang="hero-subtitle">Опытный специалист с 8-летним стажем работы в больнице. Помогаю справиться с болями в спине, восстановиться после травм и заболеваний.</p>
+                    <div class="flex space-x-4">
+                        <a href="#contact" class="px-6 py-3 bg-green-700 text-white rounded-md hover:bg-green-800 transition" data-lang="book-btn">Записаться на приём</a>
+                        <a href="#services" class="px-6 py-3 border border-green-700 text-green-700 rounded-md hover:bg-green-50 transition" data-lang="services-btn">Мои услуги</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="w-full max-w-md">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Массажная терапия" class="rounded-lg shadow-xl w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 font-serif" data-lang="services-section-title">Мои услуги</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto" data-lang="services-section-subtitle">Каждая процедура адаптирована под ваши индивидуальные потребности для достижения наилучшего результата.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="service-card bg-green-50 rounded-lg p-8 transition duration-300 hover:bg-white">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="activity" class="text-green-700 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3" data-lang="service1-title">Лечебный массаж</h3>
+                    <p class="text-gray-600 mb-4" data-lang="service1-desc">Медицинская процедура для устранения причины боли и восстановления здоровья. Работаю с последствиями травм, разработкой после переломов и рубцов после ожогов, после ЧМТ, при пневмонии. Работаю с различными проблемами, связанными с мышцами спины и позвоночником: сколиоз, остеохондроз, грыжи, протрузии, нестабильность, защемления, при плечелопаточном периатрите, синдроме позвоночной артерии и т.д.</p>
+                </div>
+
+                <div class="service-card bg-green-50 rounded-lg p-8 transition duration-300 hover:bg-white">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="moon" class="text-green-700 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3" data-lang="service2-title">Мануальная терапия</h3>
+                    <p class="text-gray-600 mb-4" data-lang="service2-desc">Грамотная, мягкая, безопасная терапия с учётом противопоказаний! После массажа ставятся на место сместившиеся позвонки и диски, благодаря чему убирается дискомфорт, боль, и чувствуется лёгкость и облегчение.</p>
+                </div>
+
+                <div class="service-card bg-green-50 rounded-lg p-8 transition duration-300 hover:bg-white">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="heart" class="text-green-700 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3" data-lang="service3-title">Реабилитация после инсульта</h3>
+                    <p class="text-gray-600 mb-4" data-lang="service3-desc">Комплексная программа полного восстановления "с нуля" — начиная с момента, когда человек прикован к постели без движения, до полного восстановления. Главная цель — чтобы человек мог сам себя обслужить дома и без помощи мог выходить на улицу. Комплекс включает: массаж + реабилитация (лечебная физкультура, грамотные упражнения, позиционирование, обучение ходьбе, работа с рукой и мелкой моторикой и т.д.) + разработка при контрактуре.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-green-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="md:flex items-center">
+                <div class="md:w-1/3 mb-10 md:mb-0 flex justify-center">
+                    <img src="https://raw.githubusercontent.com/kiklkltb/photo2/78670002103612678a57478fccd5f7b648455398/photo_2025-09-02_21-33-59.jpg" alt="Массажная терапия" class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+                <div class="md:w-2/3 md:pl-12">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 font-serif" data-lang="about-title">Обо мне</h2>
+                    <p class="text-gray-600 mb-6" data-lang="about-text-1">Я — высококвалифицированный специалист с 8-летним стажем работы в больнице. Моя цель — помочь вам восстановиться, избавиться от боли и вернуться к полноценной жизни.</p>
+                    <p class="text-gray-600 mb-6" data-lang="about-text-2">В работе использую мягкую, грамотную и безопасную мануальную терапию. </p>
+                    <p class="text-gray-600 mb-6" data-lang="about-text-3">Мой подход основан на многолетнем опыте в больнице с различными заболеваниями, проблемами и состояниями пациента — от реанимации до выписки, с различными возрастами — от годовалых детей до почтенного возраста 90+. Проходил различные курсы и перенимал опыт у различных специалистов.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm" data-lang="tag1">Медицинское образование</span>
+                        <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm" data-lang="tag2">8 лет стажа</span>
+                        <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm" data-lang="tag3">Сертифицированный специалист</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 font-serif" data-lang="reviews-title">Отзывы клиентов</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto" data-lang="reviews-subtitle">Мнение моих клиентов — лучшая рекомендация</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="bg-green-50 rounded-lg p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                            <span class="text-green-800 font-medium">АП</span>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">Анна Петрова</h4>
+                            <div class="star-rating flex mt-1">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"После курса массажа у меня полностью прошли боли в спине, которые мучили меня несколько лет. Специалист очень внимательный, знающий своё дело. Рекомендую всем, кто страдает от проблем с позвоночником!"</p>
+                    <div class="mt-4 text-sm text-gray-500">Лечебный массаж • 12 сеансов</div>
+                </div>
+
+                <div class="bg-green-50 rounded-lg p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                            <span class="text-green-800 font-medium">ИС</span>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">Игорь Смирнов</h4>
+                            <div class="star-rating flex mt-1">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"После травмы спины думал, что никогда не смогу нормально двигаться. Благодаря курсу реабилитации и мануальной терапии вернулся к активной жизни. Очень благодарен за профессионализм и индивидуальный подход!"</p>
+                    <div class="mt-4 text-sm text-gray-500">Реабилитация после травмы • 15 сеансов</div>
+                </div>
+
+                <div class="bg-green-50 rounded-lg p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                            <span class="text-green-800 font-medium">ОК</span>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">Ольга Ковалёва</h4>
+                            <div class="star-rating flex mt-1">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Приводила маму после инсульта. Благодаря комплексной реабилитации она снова начала ходить и обслуживать себя. Очень терпеливый и внимательный специалист, который действительно заботится о пациентах."</p>
+                    <div class="mt-4 text-sm text-gray-500">Реабилитация после инсульта • 20 сеансов</div>
+                </div>
+
+                <div class="bg-green-50 rounded-lg p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                            <span class="text-green-800 font-medium">ДМ</span>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">Дмитрий Морозов</h4>
+                            <div class="star-rating flex mt-1">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Страдал от хронических болей в шее из-за сидячей работы. После курса массажа и мануальной терапии боли полностью исчезли. Специалист объяснил, как правильно сидеть и делать упражнения для профилактики."</p>
+                    <div class="mt-4 text-sm text-gray-500">Мануальная терапия • 8 сеансов</div>
+                </div>
+
+                <div class="bg-green-50 rounded-lg p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                            <span class="text-green-800 font-medium">ЕЛ</span>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">Елена Лебедева</h4>
+                            <div class="star-rating flex mt-1">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Приводила сына-подростка со сколиозом. После курса массажа и рекомендаций по упражнениям осанка значительно улучшилась. Очень довольна результатом и отношением к пациенту."</p>
+                    <div class="mt-4 text-sm text-gray-500">Лечебный массаж • 10 сеансов</div>
+                </div>
+
+                <div class="bg-green-50 rounded-lg p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                            <span class="text-green-800 font-medium">СВ</span>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">Сергей Васильев</h4>
+                            <div class="star-rating flex mt-1">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"После автомобильной аварии думал, что не смогу восстановиться полностью. Благодаря комплексной реабилитации вернулся к нормальной жизни. Очень благодарен за профессионализм и человеческое отношение!"</p>
+                    <div class="mt-4 text-sm text-gray-500">Реабилитация после травмы • 18 сеансов</div>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-4 font-serif" data-lang="reviews-title">Отзывы клиентов</h2>
+                <p class="text-center text-lg mb-12 opacity-90" data-lang="reviews-subtitle">Мнение моих клиентов — лучшая рекомендация</p>
+
+                <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                </div>
+
+                <div class="max-w-3xl mx-auto bg-green-700 rounded-lg p-8 text-white relative">
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-green-700 rounded-lg p-8 text-white relative">
+                <h3 class="text-2xl font-bold mb-6 font-serif" data-lang="add-review-title">Оставить отзыв</h3>
+                <form id="reviewForm" class="review-form space-y-6" action="submit_review.php" method="POST">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block mb-2" data-lang="review-name">Ваше имя</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-2 rounded-md" placeholder="Иван Иванов">
+                        </div>
+                        <div>
+                            <label for="service" class="block mb-2" data-lang="review-service">Услуга</label>
+                            <select id="service" name="service" class="w-full px-4 py-2 rounded-md" size="1" style="background-color: rgba(255, 255, 255, 0.1); color: white;">
+                                <option value="Лечебный массаж">Лечебный массаж</option>
+                                <option value="Мануальная терапия">Мануальная терапия</option>
+                                <option value="Реабилитация после инсульта">Реабилитация после инсульта</option>
+                                <option value="Другое">Другое</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="rating" class="block mb-2" data-lang="review-rating">Оценка</label>
+                        <div class="flex items-center">
+                            <div class="star-rating flex space-x-1 text-yellow-400 text-3xl" id="starRating" role="radiogroup" aria-label="Рейтинг">
+                                <span class="star cursor-pointer" data-rating="1" role="radio" aria-checked="false" tabindex="0">☆</span>
+                                <span class="star cursor-pointer" data-rating="2" role="radio" aria-checked="false" tabindex="-1">☆</span>
+                                <span class="star cursor-pointer" data-rating="3" role="radio" aria-checked="false" tabindex="-1">☆</span>
+                                <span class="star cursor-pointer" data-rating="4" role="radio" aria-checked="false" tabindex="-1">☆</span>
+                                <span class="star cursor-pointer" data-rating="5" role="radio" aria-checked="true" tabindex="-1">☆</span>
+                            </div>
+                            <input type="hidden" id="rating" name="rating" value="5">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="review" class="block mb-2" data-lang="review-text">Ваш отзыв</label>
+                        <textarea id="review" name="review" rows="4" required class="w-full px-4 py-2 rounded-md" placeholder="Поделитесь вашими впечатлениями..."></textarea>
+                    </div>
+                    <button type="submit" class="px-6 py-3 bg-white text-green-800 rounded-md hover:bg-green-100 transition font-medium" data-lang="review-submit">Отправить отзыв</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-green-800 text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="md:flex md:items-start md:space-x-12">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-3xl font-bold mb-6 font-serif" data-lang="contact-title">Записаться на сеанс</h2>
+                    <p class="mb-8 opacity-90" data-lang="contact-subtitle">Готовы ощутить преимущества профессионального массажа? Свяжитесь со мной для записи на приём или чтобы задать вопросы.</p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-feather="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-medium" data-lang="location-title">Местоположение</h4>
+                                <p class="opacity-90" data-lang="location-desc">Работаю в больнице и с выездом на дом.<br><span class="font-bold">Выезд осуществляется со своим массажным столом.</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-feather="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-medium" data-lang="phone-title">Телефон</h4>
+                                <p class="opacity-90" data-lang="phone-desc">+380 63 428-15-20</p>
+                                <div class="flex mt-2 space-x-4">
+                                    <a href="https://t.me/+380634281520" target="_blank" class="text-white hover:text-green-200">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" class="w-6 h-6">
+                                    </a>
+                                    <a href="viber://chat?number=%2B380634281520" target="_blank" class="text-white hover:text-green-200">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/viber.svg"
+                                             alt="Viber" class="w-6 h-6" style="filter: invert(1);">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-green-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="md:flex md:justify-between">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-xl font-semibold mb-4" data-lang="footer-title">Лечебный Массаж</h3>
+                    <p class="opacity-80 max-w-xs" data-lang="footer-subtitle">Профессиональная терапия для вашего здоровья и восстановления.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-8 md:grid-cols-3">
+                    <div>
+                        <h4 class="font-medium mb-4" data-lang="footer-links-title">Ссылки</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="opacity-80 hover:opacity-100 transition" data-lang="nav-home-footer">Главная</a></li>
+                            <li><a href="#services" class="opacity-80 hover:opacity-100 transition" data-lang="nav-services-footer">Услуги</a></li>
+                            <li><a href="#about" class="opacity-80 hover:opacity-100 transition" data-lang="nav-about-footer">Обо мне</a></li>
+                            <li><a href="#reviews" class="opacity-80 hover:opacity-100 transition" data-lang="nav-reviews-footer">Отзывы</a></li>
+                            <li><a href="#contact" class="opacity-80 hover:opacity-100 transition" data-lang="nav-contact-footer">Контакты</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-medium mb-4" data-lang="footer-services-title">Услуги</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="opacity-80 hover:opacity-100 transition" data-lang="service1-title-footer">Лечебный массаж</a></li>
+                            <li><a href="#" class="opacity-80 hover:opacity-100 transition" data-lang="service2-title-footer">Мануальная терапия</a></li>
+                            <li><a href="#" class="opacity-80 hover:opacity-100 transition" data-lang="service3-title-footer">Реабилитация после инсульта</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-green-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="opacity-80 text-sm mb-4 md:mb-0" data-lang="copyright">© 2023 Лечебный Массаж. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.querySelector('.mobile-menu-button');
+        const mobileMenu = document.querySelector('.mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        const stars = document.querySelectorAll('#starRating .star');
+        const ratingInput = document.getElementById('rating');
+        const reviewForm = document.getElementById('reviewForm');
+        const starContainer = document.getElementById('starRating');
+
+        function setRating(rating) {
+            ratingInput.value = rating;
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.textContent = '★';
+                    star.classList.add('filled');
+                    star.setAttribute('aria-checked', 'true');
+                    star.setAttribute('tabindex', '0');
+                } else {
+                    star.textContent = '☆';
+                    star.classList.remove('filled');
+                    star.setAttribute('aria-checked', 'false');
+                    star.setAttribute('tabindex', '-1');
+                }
+            });
+        }
+
+        setRating(5);
+
+        stars.forEach((star, index) => {
+            star.addEventListener('click', () => setRating(index + 1));
+
+            star.addEventListener('mouseover', () => {
+                starContainer.classList.add('hovered');
+                stars.forEach((s, i) => {
+                    s.textContent = i <= index ? '★' : '☆';
+                });
+            });
+
+            star.addEventListener('mouseout', () => {
+                starContainer.classList.remove('hovered');
+                setRating(parseInt(ratingInput.value));
+            });
+
+            star.addEventListener('keydown', (e) => {
+                let currentRating = parseInt(ratingInput.value);
+                if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    if (currentRating < 5) setRating(currentRating + 1);
+                    stars[currentRating].focus();
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    if (currentRating > 1) setRating(currentRating - 1);
+                    stars[currentRating - 2].focus();
+                } else if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setRating(index + 1);
+                }
+            });
+        });
+
+        const form = document.getElementById('reviewForm');
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Останавливаем стандартную отправку формы
+            const formData = new FormData(form);
+
+            // Добавьте правильный URL, если необходимо, например '/submit_review.php'
+            fetch('submit_review.php', {
+                method: 'POST',
+                body: formData,
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Ошибка HTTP: ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    // Успешно, теперь мы можем показать сообщение об успешной отправке
+                    document.getElementById('reviewForm').style.display = 'none';
+
+                    // Создаем и показываем сообщение об успешной отправке
+                    const thankYouMessage = document.createElement('div');
+                    thankYouMessage.id = 'thankYouMessage';
+                    thankYouMessage.classList.add('text-center', 'text-white', 'text-2xl', 'font-bold');
+                    thankYouMessage.innerHTML = 'Спасибо за ваш отзыв!';
+
+                    const formContainer = form.parentNode;
+                    formContainer.insertBefore(thankYouMessage, form);
+
+                    console.log('Ответ сервера:', data);
+                })
+                .catch(error => {
+                    console.error('Ошибка:', error);
+                    alert('Произошла ошибка при отправке отзыва. Попробуйте еще раз.');
+                });
+        });
+
+
+        // Language switching
+        const translations = {
+            'ru': {
+                'site-title': 'Лечебный Массаж',
+                'nav-home': 'Главная',
+                'nav-services': 'Услуги',
+                'nav-about': 'Обо мне',
+                'nav-reviews': 'Отзывы',
+                'nav-contact': 'Контакты',
+                'book-now': 'Записаться',
+                'hero-title': 'Высококвалифицированный лечебный массаж и реабилитация',
+                'hero-subtitle': 'Опытный специалист с 8-летним стажем работы в больнице. Помогаю справиться с болями в спине, восстановиться после травм и заболеваний.',
+                'book-btn': 'Записаться на приём',
+                'services-btn': 'Мои услуги',
+                'services-section-title': 'Мои услуги',
+                'services-section-subtitle': 'Каждая процедура адаптирована под ваши индивидуальные потребности для достижения наилучшего результата.',
+                'service1-title': 'Лечебный массаж',
+                'service1-desc': 'Медицинская процедура для устранения причины боли и восстановления здоровья. Работаю с последствиями травм, разработкой после переломов и рубцов после ожогов, после ЧМТ, при пневмонии. Работаю с различными проблемами, связанными с мышцами спины и позвоночником: сколиоз, остеохондроз, грыжи, протрузии, нестабильность, защемления, при плечелопаточном периатрите, синдроме позвоночной артерии и т.д.',
+                'service2-title': 'Мануальная терапия',
+                'service2-desc': 'Грамотная, мягкая, безопасная терапия с учётом противопоказаний! После массажа ставятся на место сместившиеся позвонки и диски, благодаря чему убирается дискомфорт, боль, и чувствуется лёгкость и облегчение.',
+                'service3-title': 'Реабилитация после инсульта',
+                'service3-desc': 'Комплексная программа полного восстановления "с нуля" — начиная с момента, когда человек прикован к постели без движения, до полного восстановления. Главная цель — чтобы человек мог сам себя обслужить дома и без помощи мог выходить на улицу. Комплекс включает: массаж + реабилитация (лечебная физкультура, грамотные упражнения, позиционирование, обучение ходьбе, работа с рукой и мелкой моторикой и т.д.) + разработка при контрактуре.',
+                'about-title': 'Обо мне',
+                'about-text-1': 'Я — высококвалифицированный специалист с 8-летним стажем работы в больнице. Моя цель — помочь вам восстановиться, избавиться от боли и вернуться к полноценной жизни.',
+                'about-text-2': 'В работе использую мягкую, грамотную и безопасную мануальную терапию.',
+                'about-text-3': 'Мой подход основан на многолетнем опыте в больнице с различными заболеваниями, проблемами и состояниями пациента — от реанимации до выписки, с различными возрастами — от годовалых детей до почтенного возраста 90+. Проходил различные курсы и перенимал опыт у различных специалистов.',
+                'tag1': 'Медицинское образование',
+                'tag2': '8 лет стажа',
+                'tag3': 'Сертифицированный специалист',
+                'reviews-title': 'Отзывы клиентов',
+                'reviews-subtitle': 'Мнение моих клиентов — лучшая рекомендация',
+                'add-review-title': 'Оставить отзыв',
+                'review-name': 'Ваше имя',
+                'review-service': 'Услуга',
+                'review-rating': 'Оценка',
+                'review-text': 'Ваш отзыв',
+                'review-submit': 'Отправить отзыв',
+                'contact-title': 'Записаться на сеанс',
+                'contact-subtitle': 'Готовы ощутить преимущества профессионального массажа? Свяжитесь со мной для записи на приём или чтобы задать вопросы.',
+                'location-title': 'Местоположение',
+                'location-desc': 'Работаю в больнице и с выездом на дом.<br><span class="font-bold">Выезд осуществляется со своим массажным столом.</span>',
+                'phone-title': 'Телефон',
+                'phone-desc': '+380 63 428-15-20',
+                'footer-title': 'Лечебный Массаж',
+                'footer-subtitle': 'Профессиональная терапия для вашего здоровья и восстановления.',
+                'footer-links-title': 'Ссылки',
+                'nav-home-footer': 'Главная',
+                'nav-services-footer': 'Услуги',
+                'nav-about-footer': 'Обо мне',
+                'nav-reviews-footer': 'Отзывы',
+                'nav-contact-footer': 'Контакты',
+                'footer-services-title': 'Услуги',
+                'service1-title-footer': 'Лечебный массаж',
+                'service2-title-footer': 'Мануальная терапия',
+                'service3-title-footer': 'Реабилитаця после инсульта',
+                'copyright': '© 2023 Лечебный Массаж. Все права защищены.'
+            },
+            'ua': {
+                'site-title': 'Лікувальний Масаж',
+                'nav-home': 'Головна',
+                'nav-services': 'Послуги',
+                'nav-about': 'Про мене',
+                'nav-reviews': 'Відгуки',
+                'nav-contact': 'Контакти',
+                'book-now': 'Записатися',
+                'hero-title': 'Висококваліфікований лікувальний масаж та реабілітація',
+                'hero-subtitle': 'Досвідчений спеціаліст з 8-річним стажем роботи в лікарні. Допомагаю впоратися з болем у спині, відновитися після травм та захворювань.',
+                'book-btn': 'Записатися на прийом',
+                'services-btn': 'Мої послуги',
+                'services-section-title': 'Мої послуги',
+                'services-section-subtitle': 'Кожна процедура адаптована під ваші індивідуальні потреби для досягнення найкращого результату.',
+                'service1-title': 'Лікувальний масаж',
+                'service1-desc': 'Медична процедура для усунення причини болю та відновлення здоров\'я. Працюю з наслідками травм, розробкою після переломів та рубців після опіків, після ЧМТ, при пневмонії. Працюю з різними проблемами, пов\'язаними з м\'язами спини та хребтом: сколіоз, остеохондроз, грижі, протрузії, нестабільність, защемлення, при плечелопатковому периартриті, синдромі хребетної артерії тощо.',
+                'service2-title': 'Мануальна терапія',
+                'service2-desc': 'Грамотна, м\'яка, безпечна терапія з урахуванням протипоказань! Після масажу ставляться на місце змістилися хребці та диски, завдяки чому прибирається дискомфорт, біль, і відчувається легкість та полегшення.',
+                'service3-title': 'Реабілітація після інсульту',
+                'service3-desc': 'Комплексна програма повного відновлення "з нуля" — починаючи з моменту, коли людина прикута до ліжка без руху, до повного відновлення. Головна мета — щоб людина могла сама себе обслужити вдома і без допомоги могла виходити на вулицю. Комплекс включає: масаж + реабілітація (лікувальна фізкультура, грамотні вправи, позиціонування, навчання ходьбі, робота з рукою та дрібною моторикою тощо) + розробка при контрактурі.',
+                'about-title': 'Про мене',
+                'about-text-1': 'Я — висококваліфікований спеціаліст із 8-річним стажем роботи в лікарні. Моя мета — допомогти вам відновитися, позбутися болю та повернутися до повноцінного життя.',
+                'about-text-2': 'У роботі використовую м\'яку, грамотну та безпечну мануальну терапію.',
+                'about-text-3': 'Мій підхід ґрунтується на багаторічному досвіді в лікарні з різними захворюваннями, проблемами та станами пацієнта — від реанімації до выписки, з різними віковими групами — від однорічних дітей до поважного віку 90+. Проходив різні курси та переймав досвід у різних фахівців.',
+                'tag1': 'Медична освіта',
+                'tag2': '8 років стажу',
+                'tag3': 'Сертифікований спеціаліст',
+                'reviews-title': 'Відгуки клієнтів',
+                'reviews-subtitle': 'Думка моїх клієнтів — найкраща рекомендація',
+                'add-review-title': 'Залишити відгук',
+                'review-name': 'Ваше ім\'я',
+                'review-service': 'Послуга',
+                'review-rating': 'Оцінка',
+                'review-text': 'Ваш відгук',
+                'review-submit': 'Надіслати відгук',
+                'contact-title': 'Записатися на сеанс',
+                'contact-subtitle': 'Готові відчути переваги професійного масажу? Зв\'яжіться зі мною для запису на прийом або щоб поставити запитання.',
+                'location-title': 'Місцезнаходження',
+                'location-desc': 'Працюю в лікарні та з виїздом додому.<br><span class="font-bold">Виїзд здійснюється зі своїм масажним столом.</span>',
+                'phone-title': 'Телефон',
+                'phone-desc': '+380 63 428-15-20',
+                'footer-title': 'Лікувальний Масаж',
+                'footer-subtitle': 'Професійна терапія для вашого здоров\'я та відновлення.',
+                'footer-links-title': 'Посилання',
+                'nav-home-footer': 'Головна',
+                'nav-services-footer': 'Послуги',
+                'nav-about-footer': 'Про мене',
+                'nav-reviews-footer': 'Відгуки',
+                'nav-contact-footer': 'Контакти',
+                'footer-services-title': 'Послуги',
+                'service1-title-footer': 'Лікувальний масаж',
+                'service2-title-footer': 'Мануальна терапія',
+                'service3-title-footer': 'Реабілітація після інсульту',
+                'copyright': '© 2023 Лікувальний Масаж. Усі права захищені.'
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+            document.documentElement.lang = lang;
+        }
+
+        // Set default language
+        window.onload = () => {
+            changeLanguage('ru');
+        };
+
+    </script>
+</body>
+</html>
